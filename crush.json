@@ -1,0 +1,28 @@
+{
+  "$schema": "https://charm.land/crush.json",
+  "providers": {
+    "dmr": {
+      "type": "openai",
+      "base_url": "http://model-runner.docker.internal/engines/llama.cpp/v1",
+      "api_key": "local-models-are-free",
+      "models": [
+        {
+          "id": "$DMR_MODEL",
+          "name": "$DMR_MODEL",
+          "cost_per_1m_in": 0,
+          "cost_per_1m_out": 0,
+          "cost_per_1m_in_cached": 0,
+          "cost_per_1m_out_cached": 0,
+          "context_window": 16000,
+          "default_max_tokens": 5000
+        }
+      ]
+    }
+  },
+  "mcp": {
+    "docker-mcp-toolkit": {
+      "type": "sse",
+      "url": "http://mcp-gateway:8811/sse"
+    }
+  }
+}

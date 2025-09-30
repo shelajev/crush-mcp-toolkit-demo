@@ -1,0 +1,15 @@
+{
+  "models": {
+    "large": {
+      "model": "gpt-5",
+      "provider": "openai",
+      "reasoning_effort": "minimal",
+      "max_tokens": 128000
+    },
+    "small": {
+      "model": "$DMR_MODEL",
+      "provider": "dmr",
+      "max_tokens": 5000
+    }
+  }
+}

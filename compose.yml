@@ -1,0 +1,33 @@
+services:
+  crush:
+    build:
+      context: .
+    ports:
+      - "7681:7681"
+    depends_on:
+      - mcp-gateway
+    env_file:
+      - .env
+    models:
+      gpt-oss:
+        model_var: DMR_MODEL
+  mcp-gateway:
+    image: docker/mcp-gateway:latest
+    use_api_socket: true
+    ports:
+      - "8811:8811"
+    volumes:
+      - "~/.docker/mcp:/root/.docker/mcp"
+    command:
+      - --catalog=/root/.docker/mcp/catalogs/docker-mcp.yaml
+      - --config=/root/.docker/mcp/config.yaml
+      - --registry=/root/.docker/mcp/registry.yaml
+      # - --tools=API-get-block-children,API-post-search,create_issue,get_me,search_issues,search_repositories,update_issue
+      - --secrets=docker-desktop
+      - --watch=true
+      - --transport=sse
+models:
+  gpt-oss:
+    # pre-pull the model when starting Docker Model Runner
+    model: hf.co/unsloth/qwen3-30b-a3b-instruct-2507-gguf:q5_k_m
+    context_size: 16000
