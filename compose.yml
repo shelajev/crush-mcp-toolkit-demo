@@ -22,7 +22,7 @@ services:
       - --catalog=/root/.docker/mcp/catalogs/docker-mcp.yaml
       - --config=/root/.docker/mcp/config.yaml
       - --registry=/root/.docker/mcp/registry.yaml
-      # - --tools=API-get-block-children,API-post-search,create_issue,get_me,search_issues,search_repositories,update_issue
+      - --tools=API-get-block-children,API-post-search,create_issue,get_me,search_issues,search_repositories,update_issue
       - --secrets=docker-desktop
       - --watch=true
       - --transport=sse
